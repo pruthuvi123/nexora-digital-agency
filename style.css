@@ -1,0 +1,1484 @@
+/* =========================
+   NEXORA DIGITAL AGENCY
+========================= */
+
+
+:root {
+    --background: #060713;
+    --purple: #9333ea;
+    --blue: #4338ff;
+    --white: #ffffff;
+    --muted: #a5a5bd;
+    --gradient: linear-gradient(135deg, #a855f7, #4338ff);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--background);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+section {
+    padding: 90px 8%;
+}
+
+/* NAVIGATION */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: rgba(6, 7, 19, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #a855f7;
+}
+
+.navbar {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar a {
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #c084fc;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 26px;
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 27px;
+    border-radius: 50px;
+    background: var(--gradient);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 0 25px rgba(147,51,234,0.3);
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 40px rgba(147,51,234,0.6);
+}
+
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 27px;
+    border: 1px solid #a855f7;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    background: rgba(147,51,234,0.2);
+    transform: translateY(-5px);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding-top: 140px;
+    background:
+        radial-gradient(
+            ellipse at 80% 45%,
+            rgba(88,28,220,0.23),
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 10% 90%,
+            rgba(67,56,255,0.12),
+            transparent 45%
+        );
+}
+
+.hero-content {
+    width: 55%;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 10px 20px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(168,85,247,0.5);
+    border-radius: 50px;
+    background: rgba(168,85,247,0.08);
+    color: #d8b4fe;
+    font-size: 14px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 5.8vw, 90px);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    display: block;
+    background: linear-gradient(
+        90deg, #c084fc, #9333ea, #6366f1
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-content p {
+    max-width: 550px;
+    margin: 25px 0 35px;
+    font-size: 19px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* 3D NEXORA LOGO */
+
+.hero-visual {
+    position: relative;
+    width: 42%;
+    height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+    isolation: isolate;
+}
+
+.nexora-3d {
+    position: relative;
+    font-size: clamp(150px, 22vw, 340px);
+    font-weight: 900;
+    line-height: 1;
+    color: #a855f7;
+    z-index: 3;
+
+    text-shadow:
+        1px 1px #8034db,
+        2px 2px #7530cf,
+        3px 3px #6928c1,
+        4px 4px #5d21b3,
+        5px 5px #521ca5,
+        6px 6px #481695,
+        7px 7px #401183,
+        8px 8px #370d73,
+        9px 9px #300a63,
+        10px 10px #260650,
+        0 0 45px #9333ea,
+        0 0 90px #4338ff;
+
+    animation: floatLogo 4s ease-in-out infinite;
+}
+
+@keyframes floatLogo {
+    0%, 100% {
+        transform: translateY(0) rotateY(-15deg);
+    }
+
+    50% {
+        transform: translateY(-25px) rotateY(15deg);
+    }
+}
+
+.glow {
+    position: absolute;
+    width: 90%;
+    aspect-ratio: 1;
+    background: #6324e8;
+    filter: blur(100px);
+    opacity: 0.3;
+    border-radius: 50%;
+    animation: pulseGlow 4s infinite alternate;
+}
+
+@keyframes pulseGlow {
+    from {
+        opacity: 0.2;
+    }
+
+    to {
+        opacity: 0.5;
+    }
+}
+
+.orbit {
+    position: absolute;
+    width: 95%;
+    height: 150px;
+    border: 2px solid #a855f7;
+    border-radius: 50%;
+    box-shadow:
+        0 0 20px #9333ea,
+        inset 0 0 20px #9333ea;
+}
+
+.orbit-one {
+    transform: rotate(-25deg);
+    animation: orbitOne 6s linear infinite;
+    z-index: 4;
+}
+
+.orbit-two {
+    transform: rotate(25deg);
+    border-color: #6366f1;
+    animation: orbitTwo 8s linear infinite;
+    z-index: 2;
+}
+
+@keyframes orbitOne {
+    from {
+        transform: rotate(-25deg);
+    }
+
+    to {
+        transform: rotate(335deg);
+    }
+}
+
+@keyframes orbitTwo {
+    from {
+        transform: rotate(25deg);
+    }
+
+    to {
+        transform: rotate(-335deg);
+    }
+}
+
+.platform {
+    position: absolute;
+    bottom: 35px;
+    width: 85%;
+    height: 75px;
+    background: linear-gradient(
+        180deg, #24104b, #080815
+    );
+    border: 3px solid #9333ea;
+    border-radius: 50%;
+    box-shadow:
+        0 0 30px #9333ea,
+        0 0 70px rgba(67,56,255,0.6);
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading p {
+    color: #c084fc;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+section h2 {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+}
+
+section h2 span {
+    color: #a855f7;
+}
+
+/* ABOUT */
+
+.about {
+    text-align: center;
+    background: rgba(255,255,255,0.015);
+}
+
+.about p {
+    max-width: 750px;
+    margin: 25px auto 0;
+    color: var(--muted);
+    font-size: 19px;
+    line-height: 1.9;
+}
+
+/* SERVICES */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    padding: 35px;
+    border-radius: 22px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.055),
+        rgba(147,51,234,0.035)
+    );
+    border: 1px solid rgba(168,85,247,0.15);
+    backdrop-filter: blur(15px);
+    transition: 0.4s;
+}
+
+.service-card:hover {
+    transform: translateY(-12px);
+    border-color: #a855f7;
+    box-shadow: 0 15px 45px rgba(147,51,234,0.2);
+}
+
+.service-card i {
+    font-size: 42px;
+    color: #a855f7;
+    margin-bottom: 25px;
+    filter: drop-shadow(0 0 12px #6324e8);
+}
+
+.service-card h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* PORTFOLIO */
+
+.portfolio {
+    background: rgba(255,255,255,0.015);
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.project-card {
+    padding: 20px;
+    border-radius: 24px;
+    background: #101124;
+    border: 1px solid rgba(168,85,247,0.15);
+    overflow: hidden;
+    transition: 0.4s;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: #a855f7;
+    box-shadow: 0 0 30px rgba(147,51,234,0.2);
+}
+
+.project-image {
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: linear-gradient(
+        135deg, #19113b, #312078
+    );
+    margin-bottom: 20px;
+}
+
+.project-image i {
+    font-size: 80px;
+    color: #c084fc;
+    filter: drop-shadow(0 0 25px #9333ea);
+}
+
+.project-card h3 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.project-card p {
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(147,51,234,0.16),
+        transparent 70%
+    );
+}
+
+.contact p {
+    margin: 20px 0 30px;
+    font-size: 19px;
+    color: var(--muted);
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social-links a {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient);
+    border-radius: 50%;
+    font-size: 28px;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    transform: translateY(-8px) scale(1.1);
+    box-shadow: 0 0 30px #9333ea;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 45px 8%;
+    background: #04050e;
+    border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+footer h2 {
+    font-size: 30px;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+/* CUSTOM SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #060713;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #9333ea;
+    border-radius: 10px;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        gap: 15px;
+    }
+
+    .header {
+        padding: 20px 5%;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .header > .btn {
+        display: none;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 30px;
+        background: #101124;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .navbar.active {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 130px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        width: 100%;
+        max-width: 400px;
+        height: 350px;
+    }
+
+    .nexora-3d {
+        font-size: 220px;
+    }
+
+    .services-grid,
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        text-align: center;
+    }
+
+    .project-image {
+        height: 220px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+/* OFFICIAL NEXORA LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 10px #9333ea);
+}
+
+.brand-name {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    line-height: 1.1;
+}
+
+.brand-name small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #c084fc;
+    margin-top: 6px;
+}
+
+/* ANIMATED HERO LOGO */
+
+.nexora-3d {
+    width: 90%;
+    max-width: 420px;
+    animation: floatLogo 4s ease-in-out infinite;
+}
+
+.nexora-3d img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 30px #9333ea);
+}
+
+.hero-visual .orbit {
+    display: none;
+}
+
+/* MOBILE LOGO */
+
+@media (max-width: 768px) {
+
+    .logo img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .brand-name {
+        font-size: 22px;
+    }
+
+    .brand-name small {
+        font-size: 7px;
+        letter-spacing: 3px;
+    }
+
+    .nexora-3d {
+        max-width: 280px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nexora-3d {
+        animation: none;
+    }
+}
+/* PREMIUM NEXORA PORTFOLIO */
+
+.project-card {
+    padding: 0;
+    overflow: hidden;
+    border-radius: 24px;
+    background: linear-gradient(
+        145deg, #14132b, #090a19
+    );
+    border: 1px solid rgba(168, 85, 247, 0.25);
+}
+
+.project-image {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    margin-bottom: 0;
+    border-radius: 0;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.6s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.08);
+}
+
+.project-info {
+    padding: 28px;
+}
+
+.project-category {
+    display: inline-block;
+    color: #c084fc;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.project-info h3 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.project-info p {
+    color: #a5a5bd;
+    line-height: 1.7;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.project-tags span {
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    color: #d8b4fe;
+    background: rgba(147, 51, 234, 0.12);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+}
+
+.project-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 24px;
+    border-radius: 30px;
+    background: linear-gradient(
+        135deg, #9333ea, #4338ff
+    );
+    color: white;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.project-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px rgba(147, 51, 234, 0.6);
+}
+
+@media (max-width: 768px) {
+
+    .project-image {
+        height: 220px;
+    }
+
+    .project-info {
+        padding: 22px;
+    }
+
+    .project-info h3 {
+        font-size: 23px;
+    }
+
+}
+/* =========================
+   NEXORA CONTACT SYSTEM
+========================= */
+
+.contact-description {
+    max-width: 650px;
+    margin: 0 auto 45px !important;
+    line-height: 1.8;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 35px;
+    text-align: left;
+    align-items: start;
+}
+
+/* CONTACT INFORMATION */
+
+.contact-info,
+.quote-form {
+    padding: 35px;
+    border-radius: 25px;
+    background: linear-gradient(
+        145deg,
+        #15132b,
+        #0b0c1c
+    );
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+}
+
+.contact-info h3,
+.quote-form h3 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    color: #a5a5bd;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.contact-method {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: 0.3s;
+}
+
+.contact-method:hover {
+    transform: translateX(5px);
+}
+
+.contact-method i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    font-size: 24px;
+    color: #c084fc;
+    border-radius: 14px;
+    background: rgba(147,51,234,0.15);
+    box-shadow: 0 0 20px rgba(147,51,234,0.15);
+}
+
+.contact-method h4 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.contact-method span {
+    color: #a5a5bd;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.contact-method div {
+    min-width: 0;
+}
+
+.follow-title {
+    margin-top: 30px;
+}
+
+.contact-info .social-links {
+    justify-content: flex-start;
+}
+
+.contact-info .social-links a {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+}
+
+/* QUOTE FORM */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #e9e5f5;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+    background: #090a19;
+    border: 1px solid rgba(168,85,247,0.2);
+    border-radius: 12px;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #a855f7;
+    box-shadow: 0 0 18px rgba(147,51,234,0.25);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #77778f;
+}
+
+.form-group select {
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+.form-group select option {
+    background: #101124;
+    color: white;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+/* QUOTE BUTTON */
+
+.quote-submit {
+    width: 100%;
+    padding: 18px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(
+        135deg,
+        #9333ea,
+        #4338ff
+    );
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(147,51,234,0.3);
+    transition: 0.3s;
+}
+
+.quote-submit:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 40px rgba(147,51,234,0.6);
+}
+
+.quote-submit i {
+    font-size: 20px;
+}
+
+.form-note {
+    font-size: 12px !important;
+    text-align: center;
+    margin: 15px 0 0 !important;
+    color: #a5a5bd;
+}
+
+/* MOBILE RESPONSIVE CONTACT */
+
+@media (max-width: 900px) {
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-info,
+    .quote-form {
+        padding: 22px;
+    }
+
+    .contact-info h3,
+    .quote-form h3 {
+        font-size: 24px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .quote-submit,
+    .contact-method {
+        transition: none;
+    }
+
+}
+/* =========================
+   FLOATING WHATSAPP BUTTON
+========================= */
+
+.floating-whatsapp {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(
+        135deg,
+        #25d366,
+        #128c7e
+    );
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    z-index: 9999;
+    text-decoration: none;
+    box-shadow: 0 0 25px rgba(37, 211, 102, 0.5);
+    animation: whatsappPulse 2s infinite;
+    transition: transform 0.3s ease;
+}
+
+.floating-whatsapp:hover {
+    transform: translateY(-5px) scale(1.1);
+    color: #ffffff;
+    animation: none;
+    box-shadow: 0 0 40px rgba(37, 211, 102, 0.8);
+}
+
+/* GLOW ANIMATION */
+
+@keyframes whatsappPulse {
+
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+    }
+
+    70% {
+        box-shadow: 0 0 0 18px rgba(37, 211, 102, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+
+}
+
+/* WHATSAPP TOOLTIP */
+
+.whatsapp-tooltip {
+    position: absolute;
+    right: 80px;
+    background: #15132b;
+    color: #ffffff;
+    padding: 12px 18px;
+    border: 1px solid #9333ea;
+    border-radius: 12px;
+    font-size: 13px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(10px);
+    transition: 0.3s ease;
+}
+
+.floating-whatsapp:hover .whatsapp-tooltip,
+.floating-whatsapp:focus-visible .whatsapp-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .floating-whatsapp {
+        width: 55px;
+        height: 55px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 30px;
+    }
+
+    .whatsapp-tooltip {
+        display: none;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .floating-whatsapp {
+        animation: none;
+        transition: none;
+    }
+
+}
+/* =========================
+   NEXORA PRICING SECTION
+========================= */
+
+.pricing {
+    padding: 100px 8%;
+    background: #060713;
+    scroll-margin-top: 80px;
+}
+
+.pricing-description {
+    text-align: center;
+    color: #a5a5bd;
+    max-width: 650px;
+    margin: 0 auto 30px;
+    line-height: 1.8;
+}
+
+/* CURRENCY SWITCHER */
+
+.currency-switch {
+    display: flex;
+    justify-content: center;
+    width: fit-content;
+    margin: 0 auto 50px;
+    padding: 6px;
+    gap: 6px;
+    border-radius: 40px;
+    background: #15132b;
+    border: 1px solid rgba(168,85,247,0.3);
+}
+
+.currency-btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    background: transparent;
+    color: #a5a5bd;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.currency-btn.active {
+    background: linear-gradient(
+        135deg,
+        #9333ea,
+        #4338ff
+    );
+    color: white;
+    box-shadow: 0 0 20px rgba(147,51,234,0.4);
+}
+
+/* PRICING GRID */
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+    perspective: 1200px;
+}
+
+/* PREMIUM PRICING CARDS */
+
+.pricing-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 35px 25px;
+    background: linear-gradient(
+        145deg,
+        #15132b,
+        #0a0b19
+    );
+    border: 1px solid rgba(168,85,247,0.2);
+    border-radius: 25px;
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-12px) rotateX(3deg);
+    border-color: #a855f7;
+    box-shadow: 0 20px 50px rgba(147,51,234,0.25);
+}
+
+.featured-package {
+    border: 2px solid #9333ea;
+    box-shadow: 0 0 35px rgba(147,51,234,0.2);
+}
+
+.popular-label {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 9px 20px;
+    border-radius: 30px;
+    background: linear-gradient(
+        135deg,
+        #9333ea,
+        #4338ff
+    );
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+/* PACKAGE ICONS */
+
+.pricing-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    background: rgba(147,51,234,0.15);
+    color: #c084fc;
+    font-size: 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 0 25px rgba(147,51,234,0.15);
+}
+
+.pricing-card h3 {
+    font-size: 28px;
+    color: white;
+    margin-bottom: 12px;
+}
+
+.pricing-card p {
+    color: #a5a5bd;
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 48px;
+}
+
+/* PACKAGE PRICES */
+
+.price-label {
+    margin-top: 25px;
+    color: #a5a5bd;
+    font-size: 13px;
+}
+
+.package-price {
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 800;
+    color: #c084fc;
+    margin: 8px 0 25px;
+}
+
+/* PACKAGE FEATURES */
+
+.package-features {
+    list-style: none;
+    padding: 25px 0;
+    margin: 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.package-features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #e4e0ef;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.package-features i {
+    color: #c084fc;
+    flex-shrink: 0;
+}
+
+/* PACKAGE BUTTONS */
+
+.package-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 16px;
+    margin-top: auto;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(
+        135deg,
+        #9333ea,
+        #4338ff
+    );
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.package-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px rgba(147,51,234,0.6);
+}
+
+.pricing-note {
+    text-align: center;
+    color: #a5a5bd;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 35px auto 0;
+    max-width: 700px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 550px;
+        margin: auto;
+        gap: 35px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .pricing {
+        padding: 70px 5%;
+    }
+
+    .pricing-card {
+        padding: 30px 22px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pricing-card,
+    .package-btn,
+    .currency-btn {
+        transition: none;
+    }
+
+    .pricing-card:hover,
+    .package-btn:hover {
+        transform: none;
+    }
+
+}
+/* Mobile Performance Optimization */
+@media (max-width: 768px) {
+
+    .nexora-3d {
+        animation: none !important;
+        transform: none !important;
+        text-shadow: none !important;
+    }
+
+    .glow {
+        animation: none !important;
+        filter: blur(40px);
+        opacity: 0.25;
+    }
+
+    .orbit {
+        animation: none !important;
+    }
+
+}
+/* FINAL PERFORMANCE OPTIMIZATION */
+
+@media (max-width: 768px) {
+
+    .header {
+        backdrop-filter: none;
+        background: #060713;
+    }
+
+    .service-card {
+        backdrop-filter: none;
+    }
+
+    .nexora-3d img {
+        filter: drop-shadow(0 0 12px #9333ea);
+    }
+
+    .floating-whatsapp {
+        animation: none;
+    }
+
+    .platform {
+        box-shadow: 0 0 20px #9333ea;
+    }
+
+}
